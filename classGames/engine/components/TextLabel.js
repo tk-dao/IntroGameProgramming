@@ -1,6 +1,9 @@
 class TextLabel extends Component{
     fillStyle = "black"
     text = "[BLANK]"
+    font = ""
+    textAlign = "center"
+    textBaseline = "middle"
 
     draw(ctx) {
         let position = this.transform.position
@@ -14,6 +17,8 @@ class TextLabel extends Component{
         // ctx.rotate(this.transform.rotation)
 
         ctx.font = this.font
+        ctx.textAlign = this.textAlign
+        ctx.textBaseline = this.textBaseline
 
         ctx.fillStyle = this.fillStyle;
         ctx.fillText(this.text, 0, 0)
