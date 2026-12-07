@@ -4,11 +4,21 @@ class OverlayController extends Component{
         let scene = SceneManager.currentScene
         let pressed = Input.keysDownThisFrame
 
-        if(scene.state == "playing"){
+        if(scene.state == "countdown"){
+            scene.countdown -= Time.deltaTime
+            if(scene.countdown <= 0){
+                scene.state = "playing"
+                scene.fightTextTimer = 1
+            }
+        }
+        else if(scene.state == "playing"){
+            if(scene.fightTextTimer > 0){
+                scene.fightTextTimer -= Time.deltaTime
+            }
             if(pressed.includes("Escape")){
                 scene.state = "paused"
             }
-        } 
+        }
         else if(scene.state == "paused"){
             if(pressed.includes("Escape")){
                 scene.state = "playing"
@@ -34,21 +44,37 @@ class OverlayController extends Component{
 
     draw(ctx){
         let scene = SceneManager.currentScene
+
+        
         if(scene.state == "playing"){
             ctx.textAlign = "center"
+            
+            if(scene.fightTextTimer > 0){
+                ctx.fillStyle = "white"
+                ctx.font = "bold 700px Impact"
+                ctx.fillText("FIGHT!", 3000, Engine.height / 2)
+            }
+            
             ctx.font = "100px Impact"
             ctx.fillStyle = "rgba(255, 255, 255, 0.6)"
             ctx.fillText("ESC - pause", 3000, 150)
             return
         }
-
+        
         //shadow out arena
         ctx.fillStyle = "rgba(0, 0, 0, 0.5)"
         ctx.fillRect(0, 0, Engine.width, Engine.height)
-
+        
         ctx.textAlign = "center"
         ctx.fillStyle = "white"
-
+        
+        if(scene.state == "countdown"){
+            ctx.textAlign = "center"
+            ctx.fillStyle = "white"
+            ctx.font = "bold 700px Impact"
+            ctx.fillText(Math.ceil(scene.countdown), 3000, Engine.height / 2)
+            return
+        }
 
         if(scene.state == "paused"){
             //text: PAUSED

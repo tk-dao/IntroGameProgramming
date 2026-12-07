@@ -2,8 +2,10 @@
 //main starting scene
 class Arena extends Scene{
 
-    state = "playing"
+    state = "countdown"
     winnerText = ""
+    countdown = 3
+    fightTextTimer = 0
 
     constructor(){
         super("transparent")

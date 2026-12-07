@@ -72,7 +72,7 @@ class AttackController extends Component{
 
         //knockback other player not the user
         for(const player of GameObject.findGameObjectsWithTag("Player")){
-            if(player == this.player || this.isBlocking(player)){
+            if(player == this.player){
                 continue
             }
             
@@ -80,12 +80,18 @@ class AttackController extends Component{
             let distance = player.transform.position.minus(center).magnitude
             if(distance > this.explosionRadius) continue
 
-            player.getComponent(HitFlash).flash()
-
             let away = Math.sign(player.transform.position.x - center.x) || this.direction
             let rb = player.getComponent(RigidBody)
-            rb.velocity.x = this.knockback * away
-            rb.velocity.y = -800
+
+            if(this.isBlocking(player)){
+                rb.velocity.x = this.knockback / 2 * away
+                rb.velocity.y = -400
+            }
+            else{
+                player.getComponent(HitFlash).flash()
+                rb.velocity.x = this.knockback * away
+                rb.velocity.y = -800
+            }
         }
 
         //quick visual so you can see the blast radius

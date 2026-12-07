@@ -77,9 +77,11 @@ class CharacterSelectController extends Component{
         }
 
         if(this.p1Ready && this.p2Ready){
-            Settings.p1Character = this.p1Index
-            Settings.p2Character = this.p2Index
-            SceneManager.loadScene(Arena)
+            if(Input.keysDownThisFrame.includes("Space")){
+                Settings.p1Character = this.p1Index
+                Settings.p2Character = this.p2Index
+                SceneManager.loadScene(Arena)
+            }
         }
 
         if(Input.keysDownThisFrame.includes("Escape")){
@@ -129,5 +131,14 @@ class CharacterSelectController extends Component{
 
         ctx.fillStyle = "rgb(11, 185, 72)"
         ctx.fillText("P2 - PRESS ENTER TO LOCK IN", p2x, y + height / 2 + 180)
+
+        if(this.p1Ready && this.p2Ready){
+            ctx.fillStyle = "rgba(0, 0, 0, 0.8"
+            ctx.fillRect(0, y - 300, Engine.width, 600)
+
+            ctx.fillStyle = "white"
+            ctx.font = "bold 350px Impact"
+            ctx.fillText("PRESS SPACE TO FIGHT!", 3000, y + 125)
+        }
     }
 }
